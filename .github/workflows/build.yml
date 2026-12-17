@@ -5,11 +5,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17' }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.7' }
-      - run: unzip -o "RyzMouse (1).zip" -d src
+      - run: unzip -o "$(git log -1 --name-only --diff-filter=AM --format= -- '*.zip' | head -1)" -d src
       - run: gradle -p src assembleDebug
       - uses: actions/upload-artifact@v4
         with: { name: RyzMouse-apk, path: src/app/build/outputs/apk/debug/*.apk }
